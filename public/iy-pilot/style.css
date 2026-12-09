@@ -85,6 +85,9 @@ a.tile:hover, .team-roster a:hover { border-color: var(--accent); background: #1
   mix-blend-mode: color;
   clip-path: polygon(0 61%, 2% 48%, 6% 44%, 15% 40%, 33% 35%, 38% 40%, 50% 42%, 62% 40%, 66% 35%, 82% 39%, 93% 43%, 98% 49%, 100% 61%, 100% 67%, 88% 71%, 87% 78%, 90% 100%, 12% 100%, 12% 84%, 15% 71%, 0 67%);
 }
+.card-visual[data-portrait="woman"] .kit-dye {
+  clip-path: polygon(7% 61%, 9% 51%, 12% 46%, 18% 42%, 35% 36%, 40% 40%, 51% 44%, 62% 41%, 66% 36%, 86% 41%, 90% 45%, 92% 52%, 92% 62%, 78% 65%, 80% 75%, 82% 100%, 17% 100%, 19% 75%, 21% 65%);
+}
 .kit-crest, .kit-maker, .kit-sponsor {
   position: absolute; font-weight: 850; line-height: 1;
   text-shadow: 0 1px 3px #000b; color: #fff;
