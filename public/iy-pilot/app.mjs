@@ -1,4 +1,4 @@
-import { createCard, demoSession, leagueAt, ownRoster, skills, sports } from './game.mjs';
+import { createCard, demoSession, leagueAt, ownRoster, skills, sports, trainingEffect } from './game.mjs';
 import { mountPartners } from './partners.mjs';
 import { defaultPortrait, initialsFor, portraits } from './portraits.mjs';
 
@@ -145,6 +145,27 @@ function skillChanges(member) {
   return skills.flatMap((skill, i) => member.changes[i] ? [`${skill} +${member.changes[i]}`] : []).join(' · ');
 }
 
+function renderTrainingResult(effect, now) {
+  element('training-result').hidden = !effect;
+  element('spieler').classList.toggle('has-training-result', Boolean(effect));
+  if (!effect) return;
+
+  const hasImprovement = effect.changes.some(change => change > 0);
+  const title = hasImprovement ? effect.label + ' gespeichert' : effect.label + ' gespeichert · Skills am Limit';
+  const today = localDate.format(now);
+  const tomorrow = new Date(today + 'T00:00:00Z');
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  const matchDay = localDate.format(effect.matchAt);
+  const matchTime = matchDay === today ? 'heute um 18 Uhr'
+    : matchDay === tomorrow.toISOString().slice(0, 10) ? 'morgen um 18 Uhr'
+      : 'am ' + displayDate.format(effect.matchAt) + ' Uhr';
+  const message = effect.matchAt <= now
+    ? `Hat ${matchTime} für dein Team gezählt.`
+    : `Zählt ${matchTime} für dein Team.`;
+  if (element('trained-activity').textContent !== title) element('trained-activity').textContent = title;
+  if (element('trained-match').textContent !== message) element('trained-match').textContent = message;
+}
+
 function renderReport(match) {
   const report = element('report');
   report.replaceChildren();
@@ -257,6 +278,8 @@ function renderTable() {
 function render() {
   const now = pilot?.now ?? Date.now();
   const ownSessions = pilot?.sessions ?? sessions;
+  const today = ownSessions.find(entry => entry.at <= now && localDate.format(entry.at) === localDate.format(now));
+  const effect = today ? trainingEffect({ slot: pilot?.slot ?? 0, sessions: ownSessions }, today) : null;
   const active = pilot?.card ?? createCard(sessions, now);
   const previous = pilot?.baseline ?? createCard([], now);
   const selectedTier = view.tier;
@@ -276,6 +299,7 @@ function render() {
     ? 'Dein Beispieltraining zählt im gemeinsamen Teamstand.'
     : 'Beispieltrainings speichert die Demo in diesem Browser.';
   renderPartners(active.ovr);
+  renderTrainingResult(effect, now);
   element('skills').replaceChildren(...skills.map((skill, i) => {
     const row = document.createElement('li');
     const label = document.createElement('span');
@@ -283,7 +307,8 @@ function render() {
     label.textContent = skill;
     value.textContent = active.values[i];
     row.append(label, value);
-    const change = active.values[i] - previous.values[i];
+    const change = effect ? effect.changes[i] : active.values[i] - previous.values[i];
+    if (effect && change > 0) row.classList.add('just-improved');
     if (change) {
       const delta = document.createElement('small');
       delta.textContent = `+${change}`;
@@ -301,7 +326,6 @@ function render() {
   element('progress').value = counted;
   element('goal-note').textContent = counted === 3 ? 'Wochenziel erreicht.' : counted === 2
     ? 'Noch ein Trainingstag bis zu deinem Wochenziel.' : 'Drei Trainingstage in dieser Woche.';
-  const today = ownSessions.find(entry => localDate.format(entry.at) === localDate.format(now));
   element('add').disabled = !pilotReady || Boolean(today);
   element('training-note').textContent = today
     ? `${sports[today.sport].label} zählt für ${today.at <= (view.lastMatch?.at ?? 0) ? 'den letzten' : 'den nächsten'} Spieltag.`
@@ -345,6 +369,7 @@ element('training').addEventListener('submit', async event => {
     try {
       await pilotRequest({ action: 'activity', sport });
       await refreshPilot(true);
+      location.hash = 'spieler';
     } catch (error) {
       element('add').disabled = false;
       element('training-note').textContent = error.message;
@@ -359,6 +384,7 @@ element('training').addEventListener('submit', async event => {
     // The sample remains available until this tab closes.
   }
   render();
+  location.hash = 'spieler';
 });
 pilotForm('setup-form', 'setup-status', async () => {
   await pilotRequest({ action: 'activate', token: linkToken, sessions });

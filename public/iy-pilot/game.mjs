@@ -87,6 +87,16 @@ export function participantCard(member, at) {
   return cardFrom(teams[humanTeam][member.slot], member.sessions, at);
 }
 
+export function trainingEffect(member, entry) {
+  const before = participantCard(member, entry.at - 1);
+  const after = participantCard(member, entry.at);
+  return {
+    label: sports[entry.sport].label,
+    changes: after.values.map((value, i) => value - before.values[i]),
+    matchAt: kickoff(doneAt(entry.at - 1) + 1)
+  };
+}
+
 export function ownRoster(sessions, now, since, guests = []) {
   const player = createCard(sessions, now);
   const playerBefore = createCard(sessions, since);

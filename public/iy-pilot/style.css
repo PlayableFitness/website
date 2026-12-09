@@ -146,6 +146,14 @@ a.tile:hover, .team-roster a:hover { border-color: var(--accent); background: #1
 .skills span { display: block; color: var(--muted); font-size: .8rem; }
 .skills strong { font-size: 1.08rem; }
 .skills small { margin-left: .3rem; color: var(--accent); }
+.has-training-result .player-tagline, .has-training-result .player-subtitle { display: none; }
+.training-result {
+  padding: .45rem .65rem; border: 1px solid #477c69; border-radius: .6rem;
+  background: #1b352c; font-size: .85rem;
+}
+.training-result strong { color: var(--accent); }
+.training-result p { margin-top: .13rem; }
+.skills .just-improved { border-color: var(--accent); background: #1b352c; border-radius: .24rem; }
 @media (min-width: 720px) and (min-height: 520px) {
   .player-screen { grid-template-columns: minmax(15rem, 1fr) minmax(15rem, 1fr); align-items: center; gap: clamp(1rem, 4vw, 2.7rem); padding-block: clamp(1rem, 5vh, 3.2rem); }
   .player-card { width: min(100%, clamp(14rem, calc((100dvh - 165px) / 1.15), 26rem)); }
@@ -238,4 +246,5 @@ tr.own { color: var(--accent); background: #21372e; font-weight: 750; }
 }
 @media (max-width: 719px) and (max-height: 635px) {
   .player-card { width: min(100%, clamp(9rem, calc((100dvh - 380px) / 1.15), 24rem)); }
+  .has-training-result .player-card { width: min(100%, clamp(8rem, calc((100dvh - 410px) / 1.15), 24rem)); }
 }
