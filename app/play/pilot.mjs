@@ -1,6 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { BlobPreconditionFailedError, get, put } from '@vercel/blob';
 import { demoSession, leagueAt, ownRoster, participantCard, sports } from '../../public/iy-pilot/game.mjs';
+import { defaultPortrait, portraits } from '../../public/iy-pilot/portraits.mjs';
 
 const day = 86_400_000;
 const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short' });
@@ -60,9 +61,9 @@ function requireMember(state, token, now) {
   return member;
 }
 
-function newMember(slot, name, now, sessions = []) {
+function newMember(slot, name, now, sessions = [], portrait = defaultPortrait) {
   const token = issueToken();
-  return { token, member: { slot, name, joinedAt: now, sessionHash: digest(token), sessionExpires: now + sessionLifetime, sessions } };
+  return { token, member: { slot, name, joinedAt: now, sessionHash: digest(token), sessionExpires: now + sessionLifetime, sessions, portrait } };
 }
 
 function demoHistory(raw, now) {
@@ -107,10 +108,12 @@ export function joinTeam(state, now, input, activeToken) {
   const name = typeof input.name === 'string' ? input.name.trim().replace(/\s+/gu, ' ') : '';
   if (!name || name.length > 32 || /[\p{Cc}\p{Cf}]/u.test(name)) throw new PilotError(400, 'Gib einen Spielernamen mit 1 bis 32 Zeichen ein.');
   if (input.adult !== true) throw new PilotError(400, 'Bestätige bitte, dass du mindestens 18 Jahre alt bist.');
+  const portrait = input.portrait ?? defaultPortrait;
+  if (typeof portrait !== 'string' || !Object.hasOwn(portraits, portrait)) throw new PilotError(400, 'Wähle ein Portrait oder die Karte mit Initialen.');
   const hash = isToken(input.token) ? digest(input.token) : '';
   const invitation = state.invitations.find(invite => invite.hash === hash && invite.expires > now);
   if (!invitation) throw new PilotError(410, 'Die Einladung ist abgelaufen oder wurde schon verwendet.');
-  const { token, member } = newMember(invitation.slot, name, now);
+  const { token, member } = newMember(invitation.slot, name, now, [], portrait);
   state.players.push(member);
   state.invitations = state.invitations.filter(invite => invite !== invitation);
   return { token };
@@ -142,10 +145,14 @@ export async function teamView(token) {
   const owner = state.players.find(player => player.slot === 0);
   const guests = state.players.filter(player => player.slot !== 0);
   const league = leagueAt(now, owner.sessions, guests);
+  const profile = player => player.portrait ?? defaultPortrait;
   return {
-    mode: 'team', slot: member.slot, name: member.name, sessions: member.sessions, now, league,
+    mode: 'team', slot: member.slot, name: member.name, portrait: profile(member), sessions: member.sessions, now, league,
     card: participantCard(member, now), baseline: participantCard({ ...member, sessions: [] }, now),
-    roster: ownRoster(owner.sessions, now, league.lastMatch?.at ?? -Infinity, guests),
+    roster: ownRoster(owner.sessions, now, league.lastMatch?.at ?? -Infinity, guests).map(row => {
+      const player = state.players.find(player => player.slot === row.slot);
+      return player ? { ...row, portrait: profile(player) } : row;
+    }),
     pending: member.slot === 0 ? state.invitations.filter(invite => invite.expires > now).length : 0
   };
 }

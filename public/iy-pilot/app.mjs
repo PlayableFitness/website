@@ -1,5 +1,6 @@
 import { createCard, demoSession, leagueAt, ownRoster, skills, sports } from './game.mjs';
 import { mountPartners } from './partners.mjs';
+import { defaultPortrait, initialsFor, portraits } from './portraits.mjs';
 
 const storageKey = 'iy-season-zero-v1';
 const element = id => document.getElementById(id);
@@ -48,6 +49,9 @@ function renderMember() {
   if (!member) return;
   element('member-name').textContent = member.name;
   element('member-rating').textContent = ratingText(member) + ' · ' + memberRole(member);
+  const thumb = element('member-portrait');
+  thumb.hidden = !member.portrait;
+  if (member.portrait) setPortraitThumb(thumb, member.portrait, member.name);
   element('member-changes').textContent = skillChanges(member) || 'Keine Skill-Veränderung in diesem Zeitraum.';
   element('member-empty').hidden = member.activities.length > 0;
   element('member-activities').replaceChildren(...member.activities.map(activity => {
@@ -63,6 +67,30 @@ function ratingText(member) {
 
 function memberRole(member) {
   return member.slot === (pilot?.slot ?? 0) ? 'Du' : member.simulated ? 'Simuliert' : 'Mitspieler';
+}
+
+function setPortraitThumb(tile, choice, name) {
+  const source = portraits[choice].image;
+  if (!source) {
+    tile.textContent = initialsFor(name);
+    return;
+  }
+  const img = document.createElement('img');
+  img.src = source;
+  img.alt = '';
+  tile.replaceChildren(img);
+}
+
+function renderPortrait(name, choice) {
+  const portrait = portraits[choice];
+  const photo = element('player-portrait');
+  const monogram = element('card-monogram');
+  element('card-visual').dataset.portrait = choice;
+  photo.hidden = !portrait.image;
+  if (portrait.image && photo.getAttribute('src') !== portrait.image) photo.src = portrait.image;
+  monogram.hidden = Boolean(portrait.image);
+  monogram.textContent = portrait.image ? '' : initialsFor(name);
+  element('portrait-caption').textContent = (portrait.image ? 'Illustratives Portrait' : 'Karte mit Initialen') + ' · Fiktive Marken';
 }
 
 async function pilotRequest(input) {
@@ -234,7 +262,9 @@ function render() {
   const selectedTier = view.tier;
   view = pilot?.league ?? leagueAt(now, sessions);
   if (selectedTier !== view.tier) element('division').value = view.tier;
-  element('player').textContent = pilot?.name ?? 'Matthias';
+  const name = pilot?.name ?? 'Matthias';
+  element('player').textContent = name;
+  renderPortrait(name, pilot?.portrait ?? defaultPortrait);
   element('ovr').textContent = active.ovr;
   const canInvite = pilot?.slot === 0;
   element('invite-link').hidden = !canInvite;
@@ -335,8 +365,29 @@ pilotForm('setup-form', 'setup-status', async () => {
   await refreshPilot(true);
   location.replace('#mein-team');
 });
+for (const [choice, portrait] of Object.entries(portraits)) {
+  const label = document.createElement('label');
+  const radio = document.createElement('input');
+  radio.type = 'radio';
+  radio.name = 'portrait';
+  radio.value = choice;
+  radio.checked = choice === 'initials';
+  const tile = document.createElement('span');
+  tile.className = 'portrait-thumb';
+  tile.setAttribute('aria-hidden', 'true');
+  if (choice === 'initials') tile.id = 'join-initials';
+  setPortraitThumb(tile, choice, '');
+  const caption = document.createElement('span');
+  caption.textContent = portrait.label;
+  label.append(radio, tile, caption);
+  element('portrait-options').append(label);
+}
+element('join-name').addEventListener('input', event => {
+  element('join-initials').textContent = initialsFor(event.target.value);
+});
 pilotForm('join-form', 'join-status', async () => {
-  await pilotRequest({ action: 'join', token: linkToken, name: element('join-name').value, adult: element('join-age').checked });
+  const portrait = new FormData(element('join-form')).get('portrait');
+  await pilotRequest({ action: 'join', token: linkToken, name: element('join-name').value, adult: element('join-age').checked, portrait });
   await refreshPilot(true);
   location.replace('#spieler');
 });

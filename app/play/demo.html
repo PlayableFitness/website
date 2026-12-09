@@ -19,10 +19,11 @@
     <main id="screens">
       <section id="spieler" class="screen player-screen" data-view="spieler" aria-labelledby="player">
         <article class="player-card" aria-labelledby="player">
-          <div class="card-visual">
+          <div class="card-visual" id="card-visual" data-portrait="man">
             <figure class="kit">
-              <img src="/iy-pilot/player-portrait.webp" width="820" height="1230" alt="Illustratives Spielerportrait im Trikot von LA United" fetchpriority="high">
+              <img id="player-portrait" src="/iy-pilot/player-portrait.webp" width="820" height="1230" alt="Illustratives Spielerportrait im Trikot von LA United" fetchpriority="high">
               <div class="kit-shirt" id="kit-shirt" aria-hidden="true">
+                <span class="card-monogram" id="card-monogram" hidden></span>
                 <span class="kit-dye"></span>
               <span class="kit-crest">LA</span>
               <span class="kit-maker" id="kit-maker"></span>
@@ -51,7 +52,7 @@
             <a class="tile" href="#ausruester"><span>Ausrüster</span><strong id="card-outfitter"></strong></a>
             <a class="tile" href="#sponsoren"><span>Trikotsponsor</span><strong id="card-shirt"></strong></a>
           </div>
-          <p class="caption">Illustratives Portrait · Fiktive Marken</p>
+          <p class="caption" id="portrait-caption">Illustratives Portrait · Fiktive Marken</p>
         </div>
       </section>
 
@@ -124,6 +125,10 @@
         <form class="panel" id="join-form">
           <label for="join-name">Dein Spielername</label>
           <input id="join-name" required maxlength="32" autocomplete="nickname">
+          <fieldset id="portrait-choices">
+            <legend>Deine Player Card</legend>
+            <div class="portrait-choices" id="portrait-options"></div>
+          </fieldset>
           <label class="age-check"><input id="join-age" type="checkbox" required> Ich bin mindestens 18 Jahre alt.</label>
           <button>LA United beitreten</button>
         </form>
@@ -141,8 +146,13 @@
 
       <section id="team-spieler" class="screen" data-view="mein-team" aria-labelledby="member-name" hidden>
         <a class="back" href="#mein-team">Zum Team</a>
-        <h1 id="member-name"></h1>
-        <p class="caption" id="member-rating"></p>
+        <div class="member-profile">
+          <div class="portrait-thumb" id="member-portrait" aria-hidden="true" hidden></div>
+          <div>
+            <h1 id="member-name"></h1>
+            <p class="caption" id="member-rating"></p>
+          </div>
+        </div>
         <div class="panel">
           <h2>Skill-Veränderungen</h2>
           <p id="member-changes"></p>
