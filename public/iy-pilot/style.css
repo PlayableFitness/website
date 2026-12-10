@@ -95,6 +95,10 @@ a.tile:hover, .team-roster a:hover { border-color: var(--accent); background: #1
 }
 .kit-crest { top: 46%; right: 27%; color: var(--kit-trim, #72e9c7); border: 1px solid currentColor; border-radius: .15em .15em .5em .5em; padding: .23em .28em .33em; font-size: clamp(.55rem, 3.4cqw, .95rem); }
 .kit-maker { top: 47%; left: 26%; font-size: clamp(.5rem, 2.7cqw, .8rem); font-style: italic; letter-spacing: .04em; }
+.kit-iy-mark {
+  position: absolute; top: 45.5%; left: 50%; transform: translateX(-50%);
+  width: clamp(.75rem, 6cqw, 1.5rem); height: auto; filter: drop-shadow(0 1px 2px #09110c99);
+}
 .kit-sponsor {
   top: 55.5%; inset-inline: 16%; text-align: center;
   font-size: clamp(.9rem, 6.7cqw, 2rem);
@@ -235,7 +239,8 @@ select { border: 1px solid var(--line); color: inherit; background: #192622; }
 .card-visual[data-portrait="initials"] .kit-shirt {
   background: radial-gradient(ellipse at 60% 19%, var(--kit-color, #356c5e), #10211c 68%);
 }
-.card-visual[data-portrait="initials"] .kit-dye { display: none; }
+.card-visual[data-portrait="initials"] .kit-dye,
+.card-visual[data-portrait="initials"] .kit-iy-mark { display: none; }
 .card-monogram {
   position: absolute; inset: 20% 0 auto; text-align: center; color: var(--kit-trim, #72e9c7);
   font-size: clamp(2.5rem, 26cqw, 7rem); font-weight: 850; line-height: 1; letter-spacing: -.065em;
