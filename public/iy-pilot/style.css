@@ -89,14 +89,13 @@ a.tile:hover, .team-roster a:hover { border-color: var(--accent); background: #1
 .card-visual[data-portrait="woman"] .kit-dye {
   clip-path: polygon(7% 61%, 9% 51%, 12% 46%, 18% 42%, 35% 36%, 40% 40%, 51% 44%, 62% 41%, 66% 36%, 86% 41%, 90% 45%, 92% 52%, 92% 62%, 78% 65%, 80% 75%, 82% 100%, 17% 100%, 19% 75%, 21% 65%);
 }
-.kit-crest, .kit-maker, .kit-sponsor {
+.kit-maker, .kit-sponsor {
   position: absolute; font-weight: 850; line-height: 1;
   text-shadow: 0 1px 3px #000b; color: #fff;
 }
-.kit-crest { top: 46%; right: 27%; color: var(--kit-trim, #72e9c7); border: 1px solid currentColor; border-radius: .15em .15em .5em .5em; padding: .23em .28em .33em; font-size: clamp(.55rem, 3.4cqw, .95rem); }
 .kit-maker { top: 47%; left: 26%; font-size: clamp(.5rem, 2.7cqw, .8rem); font-style: italic; letter-spacing: .04em; }
 .kit-iy-mark {
-  position: absolute; top: 45.5%; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 46%; left: 70%; transform: translateX(-50%);
   width: clamp(.75rem, 6cqw, 1.5rem); height: auto; filter: drop-shadow(0 1px 2px #09110c99);
 }
 .kit-sponsor {
