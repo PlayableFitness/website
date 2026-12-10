@@ -236,10 +236,14 @@ export function leagueAt(now, sessions, guests = []) {
     }
   }
 
+  const tier = divisions.findIndex(division => division.includes(humanTeam));
+  const nextRound = lastRound + 1;
+  const [home, away] = pairings(divisions[tier], nextRound % 10).find(pair => pair.includes(humanTeam));
+
   return {
     standings: rankings(table), lastMatch, lastResults, seasonMove,
-    tier: divisions.findIndex(division => division.includes(humanTeam)),
-    next: kickoff(lastRound + 1), season: Math.floor((lastRound + 1) / 10) + 1,
-    nextDay: (lastRound + 1) % 10 + 1
+    tier, nextMatch: { home, away },
+    next: kickoff(nextRound), season: Math.floor(nextRound / 10) + 1,
+    nextDay: nextRound % 10 + 1
   };
 }

@@ -336,6 +336,8 @@ function render() {
   element('score').textContent = result ? result.goals.join(' : ') : '– : –';
   renderReport(result);
   renderRoster(now, result);
+  const nextMatch = view.nextMatch;
+  element('next-match').textContent = nextMatch ? `${nextMatch.home} gegen ${nextMatch.away}` : 'Nächster Anpfiff';
   element('season').textContent = `Saison ${view.season} · Spieltag ${view.nextDay} · Division ${view.tier + 1}`;
   element('next').textContent = `${displayDate.format(view.next)} Uhr`;
   element('movement').textContent = view.seasonMove
