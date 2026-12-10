@@ -82,6 +82,10 @@
           <p>Wochenziel <strong id="days"></strong></p>
           <progress id="progress" max="3" aria-label="Trainingstage in dieser Woche"></progress>
           <p id="goal-note"></p>
+          <div class="streak">
+            <p>Streak <strong id="training-streak"></strong></p>
+            <p class="caption">Jede Woche mit erreichtem Trainingsziel zählt.</p>
+          </div>
         </div>
         <div class="panel">
           <form id="training">
@@ -190,7 +194,7 @@
         <div id="report" class="report"></div>
       </section>
 
-      <section id="liga" class="screen" data-view="liga" aria-labelledby="league" hidden>
+      <section id="liga" class="screen league-screen" data-view="liga" aria-labelledby="league" hidden>
         <div class="section-head">
           <h1 id="league">Tabelle</h1>
           <select id="division" aria-label="Division">

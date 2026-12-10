@@ -1,4 +1,4 @@
-import { createCard, demoSession, leagueAt, ownRoster, skills, sports, trainingEffect } from './game.mjs';
+import { createCard, demoSession, leagueAt, ownRoster, skills, sports, trainingEffect, trainingWeekProgress, trainingWeekTarget } from './game.mjs';
 import { mountPartners } from './partners.mjs';
 import { defaultPortrait, initialsFor, portraits } from './portraits.mjs';
 
@@ -238,12 +238,6 @@ function load() {
   return [];
 }
 
-function weekOf(time) {
-  const date = new Date(localDate.format(time) + 'T12:00:00Z');
-  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
-  return date.toISOString().slice(0, 10);
-}
-
 function renderTable() {
   const division = Number(element('division').value);
   const standings = view.standings[division];
@@ -317,15 +311,15 @@ function render() {
     return row;
   }));
 
-  const week = weekOf(now);
   const weekEntries = pilot && pilot.slot !== 0 ? ownSessions : [demoSession, ...ownSessions];
-  const days = new Set(weekEntries.filter(entry => entry.at <= now && weekOf(entry.at) === week)
-    .map(entry => localDate.format(entry.at))).size;
-  const counted = Math.min(days, 3);
-  element('days').textContent = `${counted} von 3 Tagen`;
+  const { days, streak } = trainingWeekProgress(weekEntries, now);
+  const counted = Math.min(days, trainingWeekTarget);
+  element('days').textContent = `${counted} von ${trainingWeekTarget} Tagen`;
+  element('progress').max = trainingWeekTarget;
   element('progress').value = counted;
-  element('goal-note').textContent = counted === 3 ? 'Wochenziel erreicht.' : counted === 2
+  element('goal-note').textContent = counted === trainingWeekTarget ? 'Wochenziel erreicht.' : counted === trainingWeekTarget - 1
     ? 'Noch ein Trainingstag bis zu deinem Wochenziel.' : 'Drei Trainingstage in dieser Woche.';
+  element('training-streak').textContent = streak === 1 ? '1 Woche in Folge' : `${streak} Wochen in Folge`;
   element('add').disabled = !pilotReady || Boolean(today);
   element('training-note').textContent = today
     ? `${sports[today.sport].label} zählt für ${today.at <= (view.lastMatch?.at ?? 0) ? 'den letzten' : 'den nächsten'} Spieltag.`

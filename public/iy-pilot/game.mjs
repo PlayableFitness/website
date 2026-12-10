@@ -6,6 +6,32 @@ const dailyEpoch = Date.UTC(2026, 11, 10);
 const berlinHour = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23'
 });
+const berlinDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short' });
+export const trainingWeekTarget = 3;
+
+function mondayOf(day) {
+  const date = new Date(day + 'T00:00:00Z');
+  return date.getTime() - ((date.getUTCDay() + 6) % 7) * dayMs;
+}
+
+export function trainingWeekProgress(entries, now) {
+  const days = new Set(entries.filter(entry => entry.at <= now).map(entry => berlinDate.format(entry.at)));
+  const weeks = new Map();
+  for (const day of days) {
+    const monday = mondayOf(day);
+    weeks.set(monday, (weeks.get(monday) ?? 0) + 1);
+  }
+  const thisWeek = mondayOf(berlinDate.format(now));
+  const count = weeks.get(thisWeek) ?? 0;
+  const weekMs = 7 * dayMs;
+  let monday = count >= trainingWeekTarget ? thisWeek : thisWeek - weekMs;
+  let streak = 0;
+  while (weeks.get(monday) >= trainingWeekTarget) {
+    streak++;
+    monday -= weekMs;
+  }
+  return { days: count, streak };
+}
 export const skills = ['Pace', 'Ausdauer', 'Kraft', 'Technik', 'Mobility', 'Discipline'];
 export const sports = {
   run: { label: 'Lockerer Lauf', optionLabel: 'Laufen', delta: [1, 2, 0, 0, 0, 1] },

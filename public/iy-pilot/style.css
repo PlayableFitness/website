@@ -173,7 +173,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .partner-choice.locked { cursor: default; }
 .partner-choice.locked .partner-level { color: var(--muted); }
 input[type=radio] { accent-color: var(--accent); margin: 0; }
-.goal p:first-child { display: flex; justify-content: space-between; gap: .25rem; }
+.goal > p:first-child, .streak > p:first-child { display: flex; justify-content: space-between; gap: .25rem; align-items: baseline; }
+.streak { border-top: 1px solid var(--line); padding-top: .55rem; }
+.streak strong { color: var(--accent); }
+.streak .caption { margin-top: .2rem; }
 progress { width: 100%; accent-color: var(--accent); }
 #training { display: grid; gap: .5rem; }
 button, select { font: inherit; min-height: 2.65rem; padding: .4rem .65rem; border-radius: .5rem; }
@@ -232,11 +235,14 @@ select { border: 1px solid var(--line); color: inherit; background: #192622; }
   font-size: clamp(2.5rem, 26cqw, 7rem); font-weight: 850; line-height: 1; letter-spacing: -.065em;
 }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem; }
-.table-wrap { padding: .2rem .25rem; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(.65rem, 2.95vw, .95rem); }
-th, td { padding: .36rem clamp(.1rem, .75vw, .6rem); border-bottom: 1px solid var(--line); text-align: right; }
+.league-screen { width: min(100%, 56rem); }
+.table-wrap { padding: .2rem .3rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(.85rem, 3.8vw, 1.05rem); }
+th, td { padding: clamp(.5rem, 1.85vh, 1rem) clamp(.14rem, 1vw, .75rem); border-bottom: 1px solid var(--line); text-align: right; }
 th:nth-child(2), td:nth-child(2) { text-align: left; }
-th { color: var(--muted); }
+th { color: var(--muted); font-size: .82em; }
+td:nth-child(2), td:last-child { font-weight: 720; }
+tbody tr:last-child td { border-bottom: 0; }
 abbr[title] { text-decoration: none; }
 tr.own { color: var(--accent); background: #21372e; font-weight: 750; }
 @media (max-height: 700px) {
