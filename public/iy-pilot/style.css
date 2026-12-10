@@ -74,9 +74,10 @@ a.tile:hover, .team-roster a:hover { border-color: var(--accent); background: #1
 .player-card .ovr { display: grid; text-align: left; color: var(--accent); }
 .player-card .ovr span { font-size: .75rem; font-weight: 750; letter-spacing: .14em; }
 .player-card .ovr strong { font-size: clamp(2.25rem, 8vw, 4rem); line-height: 1; letter-spacing: -.08em; }
-.player-card .player-header { position: absolute; z-index: 2; inset: auto 1rem .5rem; display: block; }
-.card-team { color: var(--accent); font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .14em; }
-.player-card .player-header h2 { font-size: clamp(2.15rem, 8vw, 3.75rem); line-height: 1; letter-spacing: -.06em; }
+.player-card .player-header { position: absolute; z-index: 2; inset: auto 1rem .55rem; display: grid; gap: .3rem; }
+.card-team { color: var(--accent); font-size: .8rem; line-height: 1.2; font-weight: 750; text-transform: uppercase; letter-spacing: .14em; }
+.player-card .player-header h2 { font-size: clamp(2.15rem, 8vw, 3.75rem); line-height: 1.06; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.player-card .player-header h2[tabindex="-1"]:focus-visible { outline: none; }
 .kit { position: absolute; width: 100%; aspect-ratio: 2 / 3; margin: 0; top: 0; isolation: isolate; }
 .kit > img { display: block; width: 100%; height: auto; }
 .kit-shirt { position: absolute; inset: 0; container-type: inline-size; }
