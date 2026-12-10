@@ -206,7 +206,12 @@ function renderRoster(now, lastMatch) {
     const row = document.createElement('li');
     const link = document.createElement('a');
     link.href = `#team-spieler-${index + 1}`;
+    const portrait = document.createElement('span');
+    portrait.className = 'portrait-thumb team-portrait';
+    portrait.setAttribute('aria-hidden', 'true');
+    setPortraitThumb(portrait, member.portrait ?? (member.simulated ? 'initials' : defaultPortrait), member.name);
     const player = document.createElement('span');
+    player.className = 'team-player';
     const name = document.createElement('strong');
     name.textContent = member.name;
     const meta = document.createElement('small');
@@ -218,7 +223,7 @@ function renderRoster(now, lastMatch) {
     const rating = document.createElement('strong');
     rating.className = 'team-rating';
     rating.textContent = ratingText(member);
-    link.append(player, rating, latest);
+    link.append(portrait, player, rating, latest);
     row.append(link);
     return row;
   }));

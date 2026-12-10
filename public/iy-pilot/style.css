@@ -192,14 +192,20 @@ select { border: 1px solid var(--line); color: inherit; background: #192622; }
 .report li, .plain-list li { padding: .4rem .1rem; border-bottom: 1px solid var(--line); }
 .report li strong, .report li small { display: block; }
 .report li small { color: var(--muted); font-size: .8rem; }
+.team-roster { display: grid; gap: .3rem; }
 .team-roster a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  gap: .05rem .5rem; padding: .32rem .55rem; min-height: 2.55rem;
-  border-bottom: 1px solid var(--line); font-size: .9rem;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: .02rem .6rem; padding: .28rem .58rem; min-height: 2.85rem;
+  border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); font-size: 1rem;
 }
-.team-roster small, .team-latest { color: var(--muted); font-size: .75rem; }
-.team-rating { color: var(--accent); font-variant-numeric: tabular-nums; }
-.team-latest { grid-column: 1 / -1; }
+.team-roster .team-portrait {
+  grid-column: 1; grid-row: 1 / span 2;
+  width: clamp(1.75rem, 5.2vh, 2.45rem); aspect-ratio: 4 / 5; border-radius: .32rem;
+}
+.team-player { grid-column: 2; grid-row: 1; overflow-wrap: anywhere; }
+.team-roster small, .team-latest { color: var(--muted); font-size: .8rem; }
+.team-rating { grid-column: 3; grid-row: 1 / span 2; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .88rem; }
+.team-latest { grid-column: 2; grid-row: 2; }
 #pilot-status:empty, #invite-status:empty, #setup-status:empty, #join-status:empty { display: none; }
 .panel input:not([type="checkbox"], [type="radio"]) {
   min-width: 0; min-height: 2.65rem; padding: .4rem .65rem; border-radius: .5rem;
